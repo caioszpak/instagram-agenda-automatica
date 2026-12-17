@@ -1,0 +1,24 @@
+{
+  "name": "agenda-instagram",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "triggers": { "crons": ["*/2 * * * *"] },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "agenda-instagram",
+      "database_id": "COLE_O_ID_DO_D1",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [{ "binding": "MIDIA", "id": "COLE_O_ID_DO_KV" }],
+  "vars": {
+    "MODO": "seco",              // "seco" faz tudo menos publicar; "ligado" publica; "desligado" para tudo
+    "FACEBOOK": "nao",           // "sim" copia fotos e carrosséis para a Página do Facebook
+    "INTERVALO_MIN": "45",       // minutos mínimos entre dois posts
+    "GRAPH_VERSAO": "v27.0"
+  }
+  // Segredos (nunca escreva aqui; o scripts/configurar.py envia): CHAVE_API, IG_TOKEN, IG_USER_ID, PAGE_ID
+  // Opcional: npx wrangler secret put NTFY_TOPICO (aviso no celular quando um post falha)
+}
